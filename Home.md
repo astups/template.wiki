@@ -36,3 +36,45 @@ Ici aussi on créera l'état grâce à la macro `STATE(<NomDeLEtat>);`. Ensuite,
 	{
 		// Code
 	}
+
+### Méthode par redéfinitions complète de l'état
+Si vous êtes amener à stocker des variables ou à ajouter des méthodes qui ne sont pas définies dans les macros, il faudra alors définir l'état comme une classe héritant de la classe abstraite `State`. Dans cette classe, 5 méthodes sont définies dont 2 à redéfinir (méthodes virtuelles pure). On procédera alors de la manière suivante:
+
+	class <NomdeLEtat> : public State
+	{
+		public:
+			// Méthodes à redéfinir
+			// Action lors de l'entrée dans l'état
+			void onEntry()
+			{
+				// Code
+			}
+
+			// Action lors de la sortie de l'état
+			void onExit()
+			{
+				// Code
+			}
+			
+			// Méthodes pouvant être redéfinies
+			// Retourne true si l'état a startAction/stopAction non vide
+			virtual bool hasAction() 
+			{
+				return false;
+			}
+			
+			// Démarre l'action
+			virtual void startAction() 
+			{
+				// Code
+			}
+			
+			// Termine l'action
+			virtual void stopAction() 
+			{
+				// Code
+			}
+			
+		private:
+			// Attributs
+	}
