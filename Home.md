@@ -20,7 +20,7 @@ Ensuite, il faudra sélectionner les actions par défaut qui seront effectuées,
     PRINT_ONEXIT(<NomDeLEtat>);
     EMPTY_ONEXIT(<NomDeLEtat>);
 
-On peut éventuellement créer l'état avec une action sur l'état lancée dans un thread En utilisant la macro `STATE_ACTIOn(<NomDeLEtat>);` et en redéfinissant ensuite la méthode `void <NomDeLEtat>::action()` (voir ci après).
+On peut éventuellement créer l'état avec une action sur l'état lancée dans un thread En utilisant la macro `STATE_ACTION(<NomDeLEtat>);` et en redéfinissant ensuite la méthode `void <NomDeLEtat>::action()` (voir ci après).
 
 ### Méthode par définition de méthode
 Ici aussi on créera l'état grâce à la macro `STATE(<NomDeLEtat>);`. Ensuite, on ira redéfinir les deux méthodes OnEntry et OnExit de cette manière:
@@ -79,4 +79,7 @@ Si vous êtes amener à stocker des variables ou à ajouter des méthodes qui ne
 			
 		private:
 			// Attributs
-	}
+	} <NomdeLEtat>;
+
+## État initial et et table de transition
+Une fois tout les états définis, il est nécessaire de déclarer l'état initial de la machine à états, pour cela, il faut utiliser la macro `INIT_STATE(<NomdeLEtat>);`
