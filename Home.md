@@ -83,3 +83,8 @@ Si vous êtes amener à stocker des variables ou à ajouter des méthodes qui ne
 
 ## État initial et et table de transition
 Une fois tout les états définis, il est nécessaire de déclarer l'état initial de la machine à états, pour cela, il faut utiliser la macro `INIT_STATE(<NomdeLEtat>);`
+
+Pour terminer, il manque la table de transition. Elle est construite par association entre un état et un couple événement-état et se lit de la manière suivante "lorsque l'on est dans << e1 >> et que l'évenement << t1 >> survient, change l'état pour << e2 >>".
+Pour écrire ces transitions, on utilisera des listes d'initialisation:
+
+    const std::map<State*, std::map<event, State*>> StateMachine::_transition_table = { {<e1> ,{<t1>, <e2>}}, ... };`
