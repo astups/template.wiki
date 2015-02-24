@@ -1,4 +1,38 @@
 Ce wiki à pour but d'expliquer comment créer et utiliser une Machine à états finis (MEF, FSM en anglais) grâce au template C++ de l'ASTUPS.
-## Créer un machine à état
-### Créer les événements
+# Créer un machine à état
+## Créer les événements
 La première étape de la création d'une machine à états est la définition des événements qui l'affecteront. Il est donc nécessaire de créer un énumération représentant ces événements `enum <NomDesEvenements> { <e1>, <e2>, ..., <en>};`
+## Créer les états
+La deuxième étape est de créer les états. Pour ce faire, il est possible d'utiliser trois méthodes:
+* Simple par utilisation de macro (actions par défaut)
+* Personnalisée pour modifier le comportement (définitions de méthodes)
+* Complète pour ajouter des fonctionnalités et des attributs (redéfinition complète)
+
+### Méthode par Macro
+Il faut tout d'abord définir le nom de l'état par la macro suivante: `STATE(<NomDeLEtat>);`.
+Ensuite, il faudra sélectionner les actions par défaut qui seront effectuées, elle s'exécute respectivement à lorsque la machine à états entre dans un états et en sort. Les deux actions par défaut sont: soit afficher le nom de l'état dans lequel on entre, soit ne rien faire. Pour ce faire on utilisera l'une des deux macro:
+
+    // Action lors de l'entrée dans l'état
+    PRINT_ONENTRY(<NomDeLEtat>);
+    EMPTY_ONENTRY(<NomDeLEtat>);
+    
+    // Action lors de la sortie de l'état
+    PRINT_ONEXIT(<NomDeLEtat>);
+    EMPTY_ONEXIT(<NomDeLEtat>);
+
+### Méthode par définition de méthode
+Ici aussi on créera l'état grâce à la macro `STATE(<NomDeLEtat>);`. Ensuite, on ira redéfinir les deux méthodes OnEntry et OnExit de cette manière:
+
+	STATE(<NomdeLEtat>);
+
+	// Action lors de l'entrée dans l'état
+	void <NomdeLEtat>::onEntry()
+	{
+		// Code
+	}
+
+	// Action lors de la sortie de l'état
+	void <NomdeLEtat>::onExit()
+	{
+		// Code
+	}
