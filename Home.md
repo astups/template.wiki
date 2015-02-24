@@ -20,6 +20,8 @@ Ensuite, il faudra sélectionner les actions par défaut qui seront effectuées,
     PRINT_ONEXIT(<NomDeLEtat>);
     EMPTY_ONEXIT(<NomDeLEtat>);
 
+On peut éventuellement créer l'état avec une action sur l'état lancée dans un thread En utilisant la macro `STATE_ACTIOn(<NomDeLEtat>);` et en redéfinissant ensuite la méthode `void <NomDeLEtat>::action()` (voir ci après).
+
 ### Méthode par définition de méthode
 Ici aussi on créera l'état grâce à la macro `STATE(<NomDeLEtat>);`. Ensuite, on ira redéfinir les deux méthodes OnEntry et OnExit de cette manière:
 
