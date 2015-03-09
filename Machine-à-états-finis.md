@@ -1,7 +1,10 @@
 Ce wiki à pour but d'expliquer comment créer et utiliser une Machine à états finis (MEF, FSM en anglais) grâce au template C++ de l'ASTUPS.
 # Créer un machine à état
 ## Créer les événements
-La première étape de la création d'une machine à états est la définition des événements qui l'affecteront. Il est donc nécessaire de créer un énumération représentant ces événements `enum <NomDesEvenements> { <e1>, <e2>, ..., <en>};`
+La première étape de la création d'une machine à états est la définition des événements qui l'affecteront. Il est donc nécessaire de créer un énumération représentant ces événements
+```cpp
+enum events { <e1>, <e2>, ..., <en>};
+```
 ## Créer les états
 La deuxième étape est de créer les états. Pour ce faire, il est possible d'utiliser trois méthodes:
 * Simple par utilisation de macro (actions par défaut)
@@ -11,7 +14,7 @@ La deuxième étape est de créer les états. Pour ce faire, il est possible d'u
 ### Méthode par Macro
 Il faut tout d'abord définir le nom de l'état par la macro suivante: `STATE(<NomDeLEtat>);`.
 Ensuite, il faudra sélectionner les actions par défaut qui seront effectuées, elle s'exécute respectivement à lorsque la machine à états entre dans un états et en sort. Les deux actions par défaut sont: soit afficher le nom de l'état dans lequel on entre, soit ne rien faire. Pour ce faire on utilisera l'une des deux macro:
-
+```cpp
     // Action lors de l'entrée dans l'état
     PRINT_ONENTRY(<NomDeLEtat>);
     EMPTY_ONENTRY(<NomDeLEtat>);
@@ -19,12 +22,12 @@ Ensuite, il faudra sélectionner les actions par défaut qui seront effectuées,
     // Action lors de la sortie de l'état
     PRINT_ONEXIT(<NomDeLEtat>);
     EMPTY_ONEXIT(<NomDeLEtat>);
-
+```
 On peut éventuellement créer l'état avec une action sur l'état lancée dans un thread En utilisant la macro `STATE_ACTION(<NomDeLEtat>);` et en redéfinissant ensuite la méthode `void <NomDeLEtat>::action()` (voir ci après).
 
 ### Méthode par définition de méthode
 Ici aussi on créera l'état grâce à la macro `STATE(<NomDeLEtat>);`. Ensuite, on ira redéfinir les deux méthodes OnEntry et OnExit de cette manière:
-
+```cpp
 	STATE(<NomdeLEtat>);
 
 	// Action lors de l'entrée dans l'état
@@ -38,10 +41,10 @@ Ici aussi on créera l'état grâce à la macro `STATE(<NomDeLEtat>);`. Ensuite,
 	{
 		// Code
 	}
-
+```
 ### Méthode par redéfinitions complète de l'état
 Si vous êtes amener à stocker des variables ou à ajouter des méthodes qui ne sont pas définies dans les macros, il faudra alors définir l'état comme une classe héritant de la classe abstraite `State`. Dans cette classe, 5 méthodes sont définies dont 2 à redéfinir (méthodes virtuelles pure). On procédera alors de la manière suivante:
-
+```cpp
 	class <NomdeLEtat> : public State
 	{
 		public:
@@ -80,11 +83,12 @@ Si vous êtes amener à stocker des variables ou à ajouter des méthodes qui ne
 		private:
 			// Attributs
 	} <NomdeLEtat>;
-
+```cpp
 ## État initial et et table de transition
 Une fois tout les états définis, il est nécessaire de déclarer l'état initial de la machine à états, pour cela, il faut utiliser la macro `INIT_STATE(<NomdeLEtat>);`
 
 Pour terminer, il manque la table de transition. Elle est construite par association entre un état et un couple événement-état et se lit de la manière suivante _"lorsque l'on est dans < e1 > et que l'évenement < t1 > survient, change l'état pour < e2 >"_.
 Pour écrire ces transitions, on utilisera des listes d'initialisation:
-
-    const std::map<State*, std::map<event, State*>> StateMachine::_transition_table = { {<e1> ,{<t1>, <e2>}}, ... };`
+```cpp
+    const std::map<State*, std::map<event, State*>> StateMachine::_transition_table = { {<e1> ,{<t1>, <e2>}}, ... };
+```
