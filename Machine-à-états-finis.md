@@ -90,12 +90,15 @@ Une fois tout les états définis, il est nécessaire de déclarer l'état initi
 Pour terminer, il manque la table de transition. Elle est construite par association entre un état et un couple événement-état et se lit de la manière suivante _"lorsque l'on est dans < e1 > et que l'évenement < t1 > survient, change l'état pour < e2 >"_.
 Pour écrire ces transitions, on utilisera des listes d'initialisation:
 ```cpp
-    const std::map<State*, std::map<event, State*>> StateMachine::_transition_table = { {<e1> ,{<t1>, <e2>}}, ... };
+    const std::map<State*, std::map<event, State*>> StateMachine::_transition_table = { {{<e1> ,{<t1>, <e2>}}, ... }};
 ```
-La première accolade indique que l'on va initialiser la table de transition. Ensuite, on va mettre des accolade pour chaque couple `{état, transition+etat}` et enfin on met aussi un paire d'accolade pour initialiser le couple `{transition, etat}`. Ce qui nous donne : 
+La première accolade indique que l'on va initialiser la table de transition. Ensuite, on va mettre des accolade pour chaque couple `{état, liste de transition}`. La liste de transition est elle aussi initialisée avec une paire d'accoladeet enfin dans cette même liste, les couple `{evenement, etat}` seront eux aussi encadrés d'accolades. De qui nous donne : 
 ```cpp
 {//Intialition de la table de transition
-{<e1>, // Initialisation d'une transition à partir de l'état <e1>
-{<t1>,<e2>} // Description de la transition: sur <t1> passer à <e2>
-}// Fin de l'initialisation de la transition
-}; // Fin de l'initialisation de la liste
+{<e1>, { // Initialisation d'une sous table de transition à partir de l'état <e1>
+{<t1>,<e2>}, // Description de la transition: sur <t1> passer à <e2>
+{<t2>,<e3>} // Description de la transition: sur <t2> passer à <e3>
+}// Fin de l'initialisation de la sous table de transition
+}// Fin de l'initialisation des transition provenant de <e1>
+}; // Fin de l'initialisation de la table de transition
+```
