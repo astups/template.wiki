@@ -92,3 +92,10 @@ Pour écrire ces transitions, on utilisera des listes d'initialisation:
 ```cpp
     const std::map<State*, std::map<event, State*>> StateMachine::_transition_table = { {<e1> ,{<t1>, <e2>}}, ... };
 ```
+La première accolade indique que l'on va initialiser la table de transition. Ensuite, on va mettre des accolade pour chaque couple `{état, transition+etat}` et enfin on met aussi un paire d'accolade pour initialiser le couple `{transition, etat}`. Ce qui nous donne : 
+```cpp
+{//Intialition de la table de transition
+{<e1>, // Initialisation d'une transition à partir de l'état <e1>
+{<t1>,<e2>} // Description de la transition: sur <t1> passer à <e2>
+}// Fin de l'initialisation de la transition
+}; // Fin de l'initialisation de la liste
