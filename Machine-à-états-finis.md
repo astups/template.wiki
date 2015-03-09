@@ -83,7 +83,7 @@ Si vous êtes amener à stocker des variables ou à ajouter des méthodes qui ne
 		private:
 			// Attributs
 	} <NomdeLEtat>;
-```cpp
+```
 ## État initial et et table de transition
 Une fois tout les états définis, il est nécessaire de déclarer l'état initial de la machine à états, pour cela, il faut utiliser la macro `INIT_STATE(<NomdeLEtat>);`
 
