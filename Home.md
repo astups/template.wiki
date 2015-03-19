@@ -1,1 +1,3 @@
-[Wiki - Template MEF](https://github.com/astups/template/wiki/Machine-%C3%A0-%C3%A9tats-finis)
+[[Wiki - Template MEF|Machine-à-états-finis]]
+
+[[Comment installer le template simplified_ros|simplified_ros]]
